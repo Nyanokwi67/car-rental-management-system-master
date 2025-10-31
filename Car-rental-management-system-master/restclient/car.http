@@ -1,0 +1,47 @@
+###  Create a new car
+POST http://localhost:3000/car
+Content-Type: application/json
+
+{
+  "car_model": "Corolla",
+  "manufacturer": "Toyota",
+  "year": 2021,
+  "color": "White",
+  "rental_rate": 4500.50,
+  "availability": true
+}
+
+
+###  Get all cars
+GET http://localhost:3000/car
+Accept: application/json
+
+
+### 3️⃣ Get a car by ID
+GET http://localhost:3000/car/1
+Accept: application/json
+
+
+### 4️⃣ Update a car by ID
+PATCH http://localhost:3000/car/1
+Content-Type: application/json
+
+{
+  "color": "Silver",
+  "availability": false
+}
+
+
+### 5️⃣ Delete a car by ID
+DELETE http://localhost:3000/car/2
+Accept: application/json
+
+
+### 6️⃣ Get all available cars (custom)
+GET http://localhost:3000/car/available
+Accept: application/json
+
+
+### 7️⃣ Search cars by model, manufacturer, or color (custom)
+GET http://localhost:3000/car/search?term=Toyota
+Accept: application/json

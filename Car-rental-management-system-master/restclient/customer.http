@@ -1,0 +1,52 @@
+### 1️⃣ Create a new customer
+POST http://localhost:3000/customer
+Content-Type: application/json
+
+{
+  "first_name": "Dan",
+  "last_name": "Ochieng",
+  "email": "dan@example.com",
+  "phone_number": "0712345678",
+  "address": "Nairobi, Kenya"
+}
+
+
+### 2️⃣ Get all customers
+GET http://localhost:3000/customer
+Accept: application/json
+
+
+### 3️⃣ Get a customer by ID
+GET http://localhost:3000/customer/3
+Accept: application/json
+
+
+### 4️⃣ Search customers by name or email
+GET http://localhost:3000/customer/dan@example.com
+Accept: application/json
+
+
+### 5️⃣ Get customers with active rentals
+GET http://localhost:3000/customers/active-rentals
+Accept: application/json
+
+
+### 6️⃣ Update a customer by ID
+PATCH http://localhost:3000/customer/1
+Content-Type: application/json
+
+{
+  "first_name": "Miriam",
+  "email": "miriambilham@updated.com",
+  "address": "Updated Address, Nairobi"
+}
+
+
+### 7️⃣ Delete a customer by ID
+DELETE http://localhost:3000/customer/1
+Accept: application/json
+
+
+### 8️⃣ Check if a customer exists
+GET http://localhost:3000/customers/exists/1
+Accept: application/json

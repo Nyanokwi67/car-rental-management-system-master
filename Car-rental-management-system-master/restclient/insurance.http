@@ -1,0 +1,36 @@
+### 1️⃣ Create a new insurance record
+POST http://localhost:3000/insurance
+Content-Type: application/json
+
+{
+  "car_id": 3,
+  "insurance_provider": "Britam Insurance",
+  "policy_number": "POL123456",
+  "start_date": "2025-01-01",
+  "end_date": "2026-01-01"
+}
+
+
+### 2️⃣ Get all insurance records
+GET http://localhost:3000/insurance
+Accept: application/json
+
+
+### 3️⃣ Get an insurance record by ID
+GET http://localhost:3000/insurance/1
+Accept: application/json
+
+
+### 4️⃣ Update an insurance record
+PATCH http://localhost:3000/insurance/1
+Content-Type: application/json
+
+{
+  "insurance_provider": "CIC Insurance",
+  "policy_number": "POL999999",
+  "end_date": "2026-12-31"
+}
+
+
+### 5️⃣ Delete an insurance record
+DELETE http://localhost:3000/insurance/1

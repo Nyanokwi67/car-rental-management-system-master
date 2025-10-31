@@ -1,0 +1,87 @@
+### Base URL
+@baseUrl = http://localhost:3000
+
+### Get all reservations
+GET {{baseUrl}}/reservation
+Content-Type: application/json
+
+### Get reservation by ID
+GET {{baseUrl}}/reservation/1
+Content-Type: application/json
+
+### Create a new reservation
+POST {{baseUrl}}/reservation
+Content-Type: application/json
+
+{
+  "car_id": 3,
+  "customer_id": 2,
+  "reservation_date": "2024-01-15",
+  "pickup_date": "2024-01-20",
+  "return_date": "2024-01-25"
+}
+
+### Create another reservation
+POST {{baseUrl}}/reservation
+Content-Type: application/json
+
+{
+  "car_id": 4,
+  "customer_id": 3,
+  "reservation_date": "2024-01-16",
+  "pickup_date": "2024-01-21",
+  "return_date": "2024-01-26"
+}
+
+### Update reservation
+PATCH {{baseUrl}}/reservation/1
+Content-Type: application/json
+
+{
+  "return_date": "2024-01-27"
+}
+
+### Delete reservation
+DELETE {{baseUrl}}/reservation/1
+Content-Type: application/json
+
+### Get reservations by car ID
+GET {{baseUrl}}/reservation/car/1
+Content-Type: application/json
+
+### Get reservations by customer ID
+GET {{baseUrl}}/reservation/customer/1
+Content-Type: application/json
+
+### Test validation - missing required fields
+POST {{baseUrl}}/reservation
+Content-Type: application/json
+
+{
+  "car_id": 1,
+  "reservation_date": "2024-01-15"
+}
+
+### Test validation - invalid dates
+POST {{baseUrl}}/reservation
+Content-Type: application/json
+
+{
+  "car_id": 1,
+  "customer_id": 1,
+  "reservation_date": "2024-01-15",
+  "pickup_date": "2024-01-25",
+  "return_date": "2024-01-20"
+}
+
+### Test validation - non-existent car
+POST {{baseUrl}}/reservation
+Content-Type: application/json
+
+{
+  "car_id": 999,
+  "customer_id": 1,
+  "reservation_date": "2024-01-15",
+  "pickup_date": "2024-01-20",
+  "return_date": "2024-01-25"
+}

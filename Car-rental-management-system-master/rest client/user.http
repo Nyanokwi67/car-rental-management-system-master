@@ -1,0 +1,116 @@
+###
+# 1) Create user
+POST http://localhost:3000/user
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "Password123!",
+  "email": "test@example.com"
+}
+
+###
+# 2) Login -> returns {"access_token": "..."}
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "Password123!"
+}
+
+###
+# 3) Protected route - replace <TOKEN> with the access_token from step 2
+GET http://localhost:3000/user/protected-route
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3R1c2VyIiwic3ViIjoxLCJpYXQiOjE3NjE4NDQxMDAsImV4cCI6MTc2MTg0NzcwMH0.MGRvzOm1oWDhrOYPEPSwgranfcY8ZNpWl3AymONZpdg
+
+###
+# 4) Get all users (example unprotected route)
+GET http://localhost:3000/user
+
+### delete user 
+DELETE http://localhost:3000/user/1
+
+
+
+
+
+### Create Regular User
+POST http://localhost:3000/user
+Content-Type: application/json
+
+{
+    "username": "regularuser",
+    "password": "Password123!",
+    "email": "regular@example.com",
+}
+
+### Create Admin User
+# @name adminCreate
+POST http://localhost:3000/user
+Content-Type: application/json
+
+{
+    "username": "admin",
+    "password": "Admin123!",
+    "email": "admin@example.com",
+    "role": "admin"
+}
+
+### Create Staff User
+POST http://localhost:3000/user
+Content-Type: application/json
+
+{
+    "username": "staff",
+    "password": "Staff123!",
+    "email": "staff@example.com",
+    "role": "staff"
+}
+
+### Login as Admin
+# @name adminLogin
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+    "username": "admin",
+    "password": "Admin123!"
+}
+
+### Login as Regular User
+# @name userLogin
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+    "username": "regularuser",
+    "password": "Password123!"
+}
+
+### Admin Access - List All Users
+GET http://localhost:3000/user
+Authorization: Bearer {{adminLogin.response.body.access_token}}
+
+### Regular User Access - Should Fail
+GET http://localhost:3000/user
+Authorization: Bearer {{userLogin.response.body.access_token}}
+
+### Admin Access - Delete User
+DELETE http://localhost:3000/user/1
+Authorization: Bearer {{adminLogin.response.body.access_token}}
+
+### Regular User Access - Delete User (Should Fail)
+DELETE http://localhost:3000/user/1
+Authorization: Bearer {{userLogin.response.body.access_token}}
+
+### Admin Dashboard Access
+GET http://localhost:3000/user/admin/dashboard
+Authorization: Bearer {{adminLogin.response.body.access_token}}
+
+### Protected Route - Accessible by All Authenticated Users
+GET http://localhost:3000/user/protected-route
+Authorization: Bearer {{userLogin.response.body.access_token}}
+
+### No Auth Access - Should Fail
+GET http://localhost:3000/user/protected-route

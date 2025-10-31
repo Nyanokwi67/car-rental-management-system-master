@@ -1,0 +1,40 @@
+### 1️⃣ Create a new maintenance record
+POST http://localhost:3000/maintenance
+Content-Type: application/json
+
+{
+  "car_id": 3,
+  "maintenance_date": "2025-01-10",
+  "description": "Engine oil change and tire rotation",
+  "cost": 3500.00
+}
+
+
+### 2️⃣ Get all maintenance records
+GET http://localhost:3000/maintenance
+Accept: application/json
+
+
+### 3️⃣ Get a maintenance record by ID
+GET http://localhost:3000/maintenance/3
+Accept: application/json
+
+
+### 4️⃣ Update a maintenance record
+PATCH http://localhost:3000/maintenance/3
+Content-Type: application/json
+
+{
+  "description": "Replaced brake pads and air filter",
+  "cost": 4200.00
+}
+
+
+### 5️⃣ Delete a maintenance record
+DELETE http://localhost:3000/maintenance/2
+Accept: application/json
+
+
+### 6️⃣ Get all maintenance records for a specific car
+GET http://localhost:3000/maintenance/3
+Accept: application/json

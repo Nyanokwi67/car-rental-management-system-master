@@ -1,0 +1,36 @@
+### Create a new rental
+POST http://localhost:3000/rental
+Content-Type: application/json
+
+{
+  "car_id": 3,
+  "customer_id": 2,
+  "rental_start_date": "2025-10-25",
+  "rental_end_date": "2025-10-30",
+  "total_amount": 8000.00
+}
+
+
+### Get all rentals
+GET http://localhost:3000/rental
+Accept: application/json
+
+
+### Get a single rental by ID
+GET http://localhost:3000/rental/1
+Accept: application/json
+
+
+### Update a rental
+PATCH http://localhost:3000/rental/1
+Content-Type: application/json
+
+{
+  "rental_end_date": "2025-11-01",
+  "total_amount": 9500.00
+}
+
+
+### Delete a rental
+DELETE http://localhost:3000/rental/1
+Accept: application/json

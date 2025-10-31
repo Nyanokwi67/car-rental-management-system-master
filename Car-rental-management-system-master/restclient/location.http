@@ -1,0 +1,107 @@
+### Base URL
+@baseUrl = http://localhost:3000
+
+### Get all locations
+GET {{baseUrl}}/location
+Content-Type: application/json
+
+### Get location by ID
+GET {{baseUrl}}/location/1
+Content-Type: application/json
+
+### Create a new location
+POST {{baseUrl}}/location
+Content-Type: application/json
+
+{
+  "location_name": "Downtown Office",
+  "address": "123 Main Street, Cityville, ST 12345",
+  "contact_number": "+1234567890"
+}
+
+### Create another location
+POST {{baseUrl}}/location
+Content-Type: application/json
+
+{
+  "location_name": "Westside Warehouse",
+  "address": "456 Oak Avenue, Townsville, ST 67890",
+  "contact_number": "+1987654321"
+}
+
+### Update location
+PATCH {{baseUrl}}/location/1
+Content-Type: application/json
+
+{
+  "address": "123 Updated Main Street, Cityville, ST 12345",
+  "contact_number": "+1234567899"
+}
+
+### Update location name
+PATCH {{baseUrl}}/location/2
+Content-Type: application/json
+
+{
+  "location_name": "Westside Distribution Center"
+}
+
+### Try to create location with duplicate name (should fail)
+POST {{baseUrl}}/location
+Content-Type: application/json
+
+{
+  "location_name": "Downtown Office",
+  "address": "789 Different Street, Cityville, ST 12345",
+  "contact_number": "+1122334455"
+}
+
+### Delete location
+DELETE {{baseUrl}}/location/1
+Content-Type: application/json
+
+### Try to get non-existent location (should return 404)
+GET {{baseUrl}}/location/999
+Content-Type: application/json
+
+### Try to update non-existent location (should return 404)
+PATCH {{baseUrl}}/location/999
+Content-Type: application/json
+
+{
+  "location_name": "Non-existent Location"
+}
+
+### Try to delete non-existent location (should return 404)
+DELETE {{baseUrl}}/location/999
+Content-Type: application/json
+
+### Test validation - empty location_name
+POST {{baseUrl}}/location
+Content-Type: application/json
+
+{
+  "location_name": "",
+  "address": "123 Main Street",
+  "contact_number": "+1234567890"
+}
+
+### Test validation - invalid phone number
+POST {{baseUrl}}/location
+Content-Type: application/json
+
+{
+  "location_name": "Test Location",
+  "address": "123 Main Street",
+  "contact_number": "invalid-phone"
+}
+
+### Test validation - address too long
+POST {{baseUrl}}/location
+Content-Type: application/json
+
+{
+  "location_name": "Test Location",
+  "address": "This is a very long address that exceeds the maximum length of 255 characters. This is a very long address that exceeds the maximum length of 255 characters. This is a very long address that exceeds the maximum length of 255 characters. This is way too long!",
+  "contact_number": "+1234567890"
+}

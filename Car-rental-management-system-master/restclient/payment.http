@@ -1,0 +1,40 @@
+### 1️⃣ Create a new payment
+POST http://localhost:3000/payment
+Content-Type: application/json
+
+{
+  "rental_id": 1,
+  "payment_date": "2025-10-28",
+  "amount": 2500.00,
+  "payment_method": "Mpesa"
+}
+
+
+### 2️⃣ Get all payments
+GET http://localhost:3000/payment
+Accept: application/json
+
+
+### 3️⃣ Get a single payment by ID
+GET http://localhost:3000/payment/1
+Accept: application/json
+
+
+### 4️⃣ Update a payment
+PATCH http://localhost:3000/payment/1
+Content-Type: application/json
+
+{
+  "amount": 3000.00,
+  "payment_method": "Credit Card"
+}
+
+
+### 5️⃣ Delete a payment
+DELETE http://localhost:3000/payment/1
+Accept: application/json
+
+
+### 6️⃣ (Optional) Get payment by rental ID
+GET http://localhost:3000/payment/by-rental/1
+Accept: application/json
